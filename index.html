@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הקישורים שלי</title>
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    // Apply saved theme before render to avoid a flash
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <h1>הקישורים שלי</h1>
+      <span class="badge">נתוני דמה</span>
+    </div>
+    <button id="theme-toggle" class="btn" type="button" aria-pressed="false">מצב כהה</button>
+  </header>
+
+  <main>
+    <input id="search" class="search" type="search" placeholder="חיפוש לפי כותרת או תיאור…" aria-label="חיפוש">
+    <div id="filters" class="filters" role="group" aria-label="קטגוריות"></div>
+    <p id="status" class="status" role="status"></p>
+    <ul id="links" class="grid"></ul>
+  </main>
+</body>
+</html>
